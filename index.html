@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stratos — Stop Guessing. Start Growing.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-primary: #4b41e1;
+    --color-primary-10: rgba(75,65,225,0.1);
+    --color-primary-20: rgba(75,65,225,0.2);
+    --color-navy: #0d1c2e;
+    --color-dark: #131b2e;
+    --color-dark-muted: #7c839b;
+    --color-body: #45464d;
+    --color-border: #c6c6cd;
+    --color-bg-field: #f8f9ff;
+    --color-bg-section: #eff4ff;
+    --color-placeholder: #6b7280;
+    --color-green-accent: #6ffbbe;
+    --color-green-text: #002113;
+    --color-teal-10: rgba(0,150,104,0.1);
+    --color-teal: #009668;
+    --font-heading: 'Plus Jakarta Sans', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --max-width: 1280px;
+    --radius-lg: 24px;
+    --shadow-card: 0px 25px 50px -12px rgba(15,23,42,0.08);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    color: var(--color-body);
+    background: #ffffff;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { text-decoration: none; color: inherit; }
+  button { font-family: inherit; cursor: pointer; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  p { margin: 0; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+
+  .section {
+    padding: 80px 20px;
+  }
+  @media (min-width: 768px) {
+    .section { padding: 120px 20px; }
+  }
+
+  .eyebrow {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: var(--color-navy);
+    margin: 0;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.7px;
+    border-radius: 12px;
+    padding: 16.5px 32px;
+    border: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    text-align: center;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary {
+    background: var(--color-primary);
+    color: #fff;
+    box-shadow: var(--shadow-card);
+  }
+  .btn-primary:hover { background: #3f37c9; }
+  .btn-outline {
+    background: transparent;
+    border: 2px solid var(--color-navy);
+    color: var(--color-navy);
+  }
+  .btn-outline:hover { background: var(--color-navy); color: #fff; }
+  .btn-outline-light {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+  }
+  .btn-outline-light:hover { background: rgba(255,255,255,0.1); }
+  .btn-white {
+    background: #fff;
+    color: var(--color-primary);
+    box-shadow: 0px 20px 25px -5px rgba(0,0,0,0.1), 0px 8px 10px -6px rgba(0,0,0,0.1);
+  }
+  .btn-white:hover { background: #f3f3ff; }
+  .btn-block { width: 100%; }
+  .btn-lg { height: 56px; padding-left: 40px; padding-right: 40px; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 48px 20px 96px;
+    background: linear-gradient(90deg, #f8f9ff 0%, #f8f9ff 100%);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 384px;
+    height: 384px;
+    border-radius: 9999px;
+    background: var(--color-primary-10);
+    filter: blur(50px);
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 768px;
+    margin: 0 auto;
+  }
+  .badge {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 17px;
+    border-radius: 9999px;
+    background: var(--color-primary-10);
+    border: 1px solid var(--color-primary-20);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    line-height: 1.3;
+  }
+  .badge svg { flex-shrink: 0; }
+  .hero h1 {
+    font-weight: 800;
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: -0.6px;
+  }
+  .hero h1 .accent { color: var(--color-primary); display: block; }
+  @media (min-width: 640px) {
+    .hero h1 { font-size: 40px; line-height: 1.25; letter-spacing: -0.8px; }
+  }
+  .hero-desc {
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: 640px;
+  }
+  .hero-ctas {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 8px;
+  }
+  @media (min-width: 480px) {
+    .hero-ctas { flex-direction: row; }
+    .hero-ctas .btn { width: auto; }
+  }
+  .hero-ctas .btn { height: 48px; width: 100%; }
+
+  /* ---------- ACHIEVEMENT ---------- */
+  .achievement-wrap { padding: 0 20px; margin-top: -40px; position: relative; z-index: 2; }
+  .achievement {
+    background: var(--color-dark);
+    border-radius: 24px;
+    padding: 48px 24px;
+    box-shadow: var(--shadow-card);
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 24px;
+  }
+  @media (min-width: 768px) {
+    .stats-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 36px;
+    letter-spacing: -0.4px;
+    color: #fff;
+  }
+  @media (min-width: 768px) { .stat-num { font-size: 48px; } }
+  .stat-label {
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.7px;
+    color: var(--color-dark-muted);
+    margin-top: 8px;
+  }
+  .features-row {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin-top: 40px;
+    padding-top: 32px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 16px;
+  }
+  @media (min-width: 768px) {
+    .features-row { grid-template-columns: repeat(4, 1fr); }
+  }
+  .feature-chip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .feature-chip svg { flex-shrink: 0; color: var(--color-green-accent); }
+  .feature-chip span {
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.7px;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.3;
+  }
+
+  /* ---------- SECTION HEADERS (centered) ---------- */
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    margin: 0 auto 48px;
+  }
+  .section-head .eyebrow { font-family: var(--font-heading); font-weight: 600; font-size: 16px; letter-spacing: normal; text-transform: none; }
+  .section-head p { font-size: 18px; line-height: 1.6; }
+  @media (min-width: 768px) {
+    .section-head { margin-bottom: 64px; }
+  }
+
+  /* ---------- WHY CHOOSE US ---------- */
+  .why-choose { max-width: var(--max-width); margin: 0 auto; }
+  .why-head { max-width: 672px; margin: 0 auto 48px; }
+  @media (min-width: 768px) { .why-head { margin-bottom: 64px; } }
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  @media (min-width: 768px) { .why-grid { grid-template-columns: repeat(2, 1fr); } }
+  .why-card {
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(6px);
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-lg);
+    padding: 32px;
+  }
+  .why-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: var(--color-primary-10);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+    margin-bottom: 16px;
+  }
+  .why-card h3 { font-weight: 600; font-size: 22px; line-height: 1.4; margin-bottom: 10px; }
+  .why-card p { font-size: 16px; line-height: 1.6; }
+
+  /* ---------- SERVICES (bento) ---------- */
+  .services { background: var(--color-bg-section); }
+  .services-head { max-width: 576px; }
+  .services-inner { max-width: var(--max-width); margin: 0 auto; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  @media (min-width: 900px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+  .service-card {
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+  }
+  .service-card.light { background: #fff; border: 1px solid var(--color-border); }
+  .service-card.dark { background: var(--color-dark); color: #fff; }
+  .service-card.tinted { background: #f8f9ff; border: 1px solid var(--color-primary-20); }
+  .service-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 24px; }
+  .service-icon { width: 30px; height: 30px; color: var(--color-primary); }
+  .service-card.dark .service-icon { color: var(--color-green-accent); }
+  .pill {
+    background: var(--color-primary-10);
+    color: var(--color-primary);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    white-space: nowrap;
+  }
+  .service-card h3 { font-weight: 600; font-size: 22px; margin-bottom: 24px; }
+  .service-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+  .service-list li { display: flex; align-items: center; gap: 10px; font-size: 16px; line-height: 1.6; }
+  .service-list svg { flex-shrink: 0; color: var(--color-primary); }
+  .service-card.dark .service-list li { opacity: 0.85; }
+  .service-card.dark .service-list svg { color: var(--color-green-accent); }
+  .learn-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.7px;
+    color: var(--color-primary);
+    margin-top: auto;
+    background: none;
+    border: none;
+    padding: 0;
+  }
+  .service-card.dark .learn-more { color: var(--color-green-accent); }
+  .service-strategy-title { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+  .service-strategy-title svg { flex-shrink: 0; color: var(--color-primary); width: 26px; height: 30px; }
+  .service-strategy-title h3 { margin-bottom: 0; }
+  .service-card.tinted p { font-size: 16px; line-height: 1.6; margin-bottom: 32px; }
+
+  /* ---------- LEAD FORM ---------- */
+  .lead-section {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+  .lead-intro { display: flex; flex-direction: column; gap: 16px; }
+  .lead-intro h2 { font-weight: 600; font-size: 20px; }
+  .lead-intro > p { font-size: 18px; line-height: 1.6; }
+  .lead-points { display: flex; flex-direction: column; gap: 20px; padding-top: 8px; }
+  .lead-point { display: flex; gap: 16px; align-items: flex-start; }
+  .lead-point-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    border-radius: 9999px;
+    background: var(--color-teal-10);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--color-teal);
+  }
+  .lead-point h4 { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  .lead-point p { font-size: 14px; line-height: 1.4; }
+
+  .form-card {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: var(--shadow-card);
+  }
+  .form-field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+  .form-field label {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.7px;
+    color: var(--color-navy);
+  }
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    font-family: var(--font-body);
+    font-size: 16px;
+    color: var(--color-navy);
+    background: var(--color-bg-field);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 15px 13px;
+    width: 100%;
+    appearance: none;
+  }
+  .form-field select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 40px;
+  }
+  .form-field textarea { min-height: 120px; resize: vertical; font-family: var(--font-body); }
+  .form-field input::placeholder,
+  .form-field textarea::placeholder { color: var(--color-placeholder); }
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-10);
+  }
+  .form-submit {
+    height: 56px;
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    width: 100%;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.7px;
+    box-shadow: var(--shadow-card);
+  }
+  .form-submit:hover { background: #3f37c9; }
+  .form-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+  .form-status {
+    margin-top: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: none;
+  }
+  .form-status.show { display: block; }
+  .form-status.success { background: rgba(0,150,104,0.1); color: var(--color-teal); }
+  .form-status.error { background: rgba(220,38,38,0.1); color: #dc2626; }
+
+  /* ---------- AUDIT CTA ---------- */
+  .audit-section { background: var(--color-primary); }
+  .audit-card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: var(--radius-lg);
+    padding: 33px;
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+  .offer-pill {
+    display: inline-block;
+    background: var(--color-green-accent);
+    color: var(--color-green-text);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 4px 16px;
+    border-radius: 9999px;
+    margin-bottom: 24px;
+  }
+  .audit-card h2 { color: #fff; font-weight: 600; font-size: 20px; margin-bottom: 24px; }
+  .audit-card > p { color: rgba(255,255,255,0.8); font-size: 18px; line-height: 1.6; margin-bottom: 24px; }
+  .audit-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px; }
+  .audit-list li { display: flex; align-items: center; gap: 12px; color: #fff; font-size: 16px; }
+  .audit-list svg { flex-shrink: 0; color: var(--color-green-accent); }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testimonials-inner { max-width: var(--max-width); margin: 0 auto; }
+  .testimonials-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  @media (min-width: 900px) { .testimonials-grid { grid-template-columns: repeat(3, 1fr); } }
+  .testimonial-card {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .stars { display: flex; gap: 2px; color: #f5a623; }
+  .testimonial-card blockquote {
+    margin: 0;
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-body);
+  }
+  .testimonial-person { display: flex; align-items: center; gap: 16px; margin-top: auto; }
+  .avatar { width: 48px; height: 48px; border-radius: 9999px; background: #dce9ff; flex-shrink: 0; }
+  .testimonial-person .name { font-weight: 700; font-size: 16px; color: #000; }
+  .testimonial-person .role { font-size: 14px; color: var(--color-navy); opacity: 0.6; }
+
+  /* ---------- FAQ ---------- */
+  .faq-inner { max-width: 768px; margin: 0 auto; }
+  .faq-list { display: flex; flex-direction: column; gap: 16px; }
+  .faq-item {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--color-navy);
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary svg { flex-shrink: 0; transition: transform 0.2s ease; }
+  .faq-item[open] summary svg { transform: rotate(180deg); }
+  .faq-answer { padding: 0 24px 24px; font-size: 15px; line-height: 1.6; color: var(--color-body); }
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta-wrap { padding: 0 20px 80px; }
+  @media (min-width: 768px) { .final-cta-wrap { padding: 0 20px 120px; } }
+  .final-cta {
+    background: var(--color-dark);
+    border-radius: 32px;
+    padding: 48px 24px;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+  }
+  .final-cta h2 {
+    color: #fff;
+    font-weight: 800;
+    font-size: 32px;
+    letter-spacing: -0.6px;
+    line-height: 1.2;
+  }
+  @media (min-width: 640px) { .final-cta h2 { font-size: 40px; } }
+  .final-cta > p { color: rgba(255,255,255,0.8); font-size: 18px; line-height: 1.6; max-width: 640px; }
+  .final-cta-ctas { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 420px; padding-top: 8px; }
+
+  /* ---------- FOOTER ---------- */
+  .site-footer {
+    background: var(--color-navy);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 32px 20px;
+    font-size: 13px;
+  }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<section class="hero" aria-label="Hero">
+  <div class="hero-inner">
+    <span class="badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.1L12 16.3 5.7 20.7 8 13.6l-6-4.4h7.6z"/></svg>
+      TRUSTED BY 150+ LOCAL BUSINESSES
+    </span>
+    <h1>
+      Stop Guessing.
+      <span class="accent">Start Growing.</span>
+    </h1>
+    <p class="hero-desc">We help local businesses and startups dominate their market with high-performance creative and ROI-focused ads. From stunning poster designs to precision-targeted Meta and Google ads, we provide the end-to-end strategy you need to scale.</p>
+    <div class="hero-ctas">
+      <a href="#lead-form" class="btn btn-primary">Book Free Call</a>
+      <a id="hero-audit-btn" href="https://payments.cashfree." target="_blank" rel="noopener" class="btn btn-outline">Get ₹99 Audit</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ACHIEVEMENT ================= -->
+<div class="achievement-wrap">
+  <div class="achievement" aria-label="Our track record">
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-num">250+</div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1.2k</div>
+        <div class="stat-label">Projects Done</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">₹5Cr+</div>
+        <div class="stat-label">Ad Spend Managed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">8+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+    </div>
+    <div class="features-row">
+      <div class="feature-chip">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20l9-16H3l9 16z"/></svg>
+        <span>Custom Strategy</span>
+      </div>
+      <div class="feature-chip">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>Creative First</span>
+      </div>
+      <div class="feature-chip">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg>
+        <span>Data Driven</span>
+      </div>
+      <div class="feature-chip">
+        <svg width="20" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <span>24/7 Support</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= WHY CHOOSE US ================= -->
+<section class="section why-choose" aria-labelledby="why-heading">
+  <div class="section-head why-head">
+    <h2 id="why-heading" class="eyebrow" style="color:var(--color-navy);">Why Businesses Scale With Us</h2>
+    <p>We don't just run ads; we engineer growth through a comprehensive, design-centric approach.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21 7.5 13.5 2 9h7z"/></svg></div>
+      <h3>Customized Strategy</h3>
+      <p>No templates. We analyze your specific market dynamics to build a unique growth engine.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><svg width="19" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+      <h3>Creative Poster Designs</h3>
+      <p>Scroll-stopping visuals that capture attention and communicate your brand's unique value instantly.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><svg width="20" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 9 4-18 3 9h4"/></svg></div>
+      <h3>ROI Focused Ads</h3>
+      <p>Every rupee spent is tracked. We focus on conversion metrics that actually impact your bottom line.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><svg width="20" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 15.5a3.5 3.5 0 00-1-2.4l-2-2A3 3 0 0015 10H9a3 3 0 00-2 1.1l-2 2a3.5 3.5 0 00-1 2.4V19a1 1 0 001 1h14a1 1 0 001-1z"/><circle cx="9" cy="6" r="3"/><circle cx="15" cy="6" r="3"/></svg></div>
+      <h3>Fast Support</h3>
+      <p>A dedicated account manager available via WhatsApp and Call to ensure your campaigns never stall.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+      <h3>Transparent Communication</h3>
+      <p>Real-time dashboards and weekly reports. You always know exactly how your money is performing.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <h3>End-to-End Management</h3>
+      <p>From concept and design to tracking and optimization. We handle the complexity, you get the leads.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES (Bento) ================= -->
+<section class="section services" aria-labelledby="services-heading">
+  <div class="services-inner">
+    <div class="section-head services-head" style="align-items:flex-start; text-align:left; margin-bottom:64px;">
+      <h2 id="services-heading" class="eyebrow" style="color:var(--color-primary);">OUR EXPERTISE</h2>
+      <p style="font-family:var(--font-heading); font-weight:600; font-size:16px; color:var(--color-navy);">Growth Solutions Built for Performance</p>
+      <p>Full-stack digital marketing tailored for local businesses.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card light">
+        <div class="service-top">
+          <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span class="pill">MOST POPULAR</span>
+        </div>
+        <h3>Poster Design</h3>
+        <ul class="service-list">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Social Media Graphics</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>High-Conversion Ad Creatives</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Professional Branding</li>
+        </ul>
+        <button class="learn-more" type="button" onclick="document.getElementById('lead-form').scrollIntoView({behavior:'smooth'})">
+          Learn More
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+
+      <div class="service-card dark">
+        <div class="service-top">
+          <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M14 12h4"/></svg>
+        </div>
+        <h3>Meta Ads</h3>
+        <ul class="service-list">
+          <li><svg width="16" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Facebook Lead Gen</li>
+          <li><svg width="16" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Instagram Branding</li>
+          <li><svg width="16" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Retargeting Funnels</li>
+          <li><svg width="16" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Lookalike Audiences</li>
+        </ul>
+        <button class="learn-more" type="button" onclick="document.getElementById('lead-form').scrollIntoView({behavior:'smooth'})">
+          Learn More
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+
+      <div class="service-card light">
+        <div class="service-top">
+          <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+        </div>
+        <h3>Google Ads</h3>
+        <ul class="service-list">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Search Network</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Google Maps Optimization</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Local Service Ads</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Display Advertising</li>
+        </ul>
+        <button class="learn-more" type="button" onclick="document.getElementById('lead-form').scrollIntoView({behavior:'smooth'})">
+          Learn More
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+
+      <div class="service-card tinted">
+        <div class="service-strategy-title">
+          <svg width="26" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          <h3>Marketing Strategy</h3>
+        </div>
+        <p>The blueprint for your success. We don't just "try" things; we follow a proven 3-phase growth framework.</p>
+        <button class="learn-more" type="button" onclick="document.getElementById('lead-form').scrollIntoView({behavior:'smooth'})">
+          Learn More
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= LEAD FORM ================= -->
+<section class="section" id="lead-form" aria-labelledby="lead-form-heading">
+  <div class="lead-section">
+    <div class="lead-intro">
+      <h2 id="lead-form-heading">Ready to Scale Your Business?</h2>
+      <p>Stop burning money on ads that don't work. Get a customized strategy built on data, not guesses. Our experts are ready to audit your current presence and show you the gaps.</p>
+      <div class="lead-points">
+        <div class="lead-point">
+          <div class="lead-point-icon"><svg width="14" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div>
+            <h4>Free Strategy Roadmap</h4>
+            <p>We'll map out your next 90 days of growth during our call.</p>
+          </div>
+        </div>
+        <div class="lead-point">
+          <div class="lead-point-icon"><svg width="14" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div>
+            <h4>No-Obligation Consultation</h4>
+            <p>Expert advice worth ₹5,000, absolutely free for local owners.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <form id="leadForm" novalidate>
+        <div class="form-field">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="John Doe" required autocomplete="name">
+        </div>
+
+        <div class="form-field">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="+91 99999 00000" required autocomplete="tel" pattern="[0-9+\-\s]{7,15}">
+        </div>
+
+        <div class="form-field">
+          <label for="location">Location (Area in Pondy)</label>
+          <input type="text" id="location" name="location" placeholder="e.g. Lawspet, White Town, Muthialpet" required autocomplete="address-level2">
+        </div>
+
+        <div class="form-field">
+          <label for="service">Service Needed</label>
+          <select id="service" name="service" required>
+            <option value="" disabled selected>Select a service</option>
+            <option value="Poster Design">Poster Design</option>
+            <option value="Meta Ads">Meta Ads</option>
+            <option value="Google Ads">Google Ads</option>
+            <option value="Marketing Strategy">Marketing Strategy</option>
+            <option value="Full Growth Package">Full Growth Package</option>
+            <option value="₹99 Audit">₹99 Audit</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="How can we help you grow?"></textarea>
+        </div>
+
+        <button type="submit" class="form-submit" id="submitBtn">Book My Free Strategy Call</button>
+        <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ₹99 AUDIT CTA ================= -->
+<section class="section audit-section" aria-labelledby="audit-heading">
+  <div class="audit-card">
+    <span class="offer-pill">Limited Time Offer</span>
+    <h2 id="audit-heading">The ₹99 Growth Roadmap</h2>
+    <p>Not ready for full management? Get our professional audit and discover exactly why your current marketing isn't delivering ROI.</p>
+    <ul class="audit-list">
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Business Analysis</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Social Media Review</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Poster Feedback</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Ads Account Review</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Competitor Analysis</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Lead Gen Tips</li>
+    </ul>
+    <a id="audit-cta-btn" href="https://payments.cashfree." target="_blank" rel="noopener" class="btn btn-white">Claim My Audit for ₹99</a>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="section" aria-labelledby="testimonials-heading">
+  <div class="testimonials-inner">
+    <div class="section-head">
+      <h2 id="testimonials-heading" class="eyebrow" style="color:var(--color-navy);">Results Speak Louder</h2>
+      <p>See what business owners like you are saying about Stratos.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.7 1.6 6.8L12 17l-6.2 3.5 1.6-6.8L2.2 9l6.9-.7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.7 1.6 6.8L12 17l-6.2 3.5 1.6-6.8L2.2 9l6.9-.7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.7 1.6 6.8L12 17l-6.2 3.5 1.6-6.8L2.2 9l6.9-.7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.7 1.6 6.8L12 17l-6.2 3.5 1.6-6.8L2.2 9l6.9-.7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.7 1.6 6.8L12 17l-6.2 3.5 1.6-6.8L2.2 9l6.9-.7z"/></svg>
+        </div>
+        <blockquote>"Our clinic bookings doubled within 2 months of starting Meta Ads with Stratos. Their posters are professional and actually attract patients."</blockquote>
+        <div class="testimonial-person">
+          <div class="avatar" aria-hidden="true"></div>
+          <div>
+            <div class="name">Dr. Amrita Singh</div>
+            <div class="role">Dental Clinic Owner</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.7 1.6 6.8L12 17l-6.2 3.5 1.6-6.8L2.2 9l6.9-.7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.7 1.6 6.8L12 17l-6.2 3.5 1.6-6.8L2.2 9l6.9-.7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.7 1.6 6.8L12 17l-6.2 3.5 1.6-6.8L2.2 9l6.9-.7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.7 1.6 6.8L12 17l-6.2 3.5 1.6-6.8L2.2 9l6.9-.7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.7 1.6 6.8L12 17l-6.2 3.5 1.6-6.8L2.2 9l6.9-.7z"/></svg>
+        </div>
+        <blockquote>"Finally an agency that understands e-commerce. Our ROAS went from 1.5x to 4.2x. The strategy session alone was worth the monthly fee."</blockquote>
+        <div class="testimonial-person">
+          <div class="avatar" aria-hidden="true"></div>
+          <div>
+            <div class="name">Rahul Mehta</div>
+            <div class="role">E-com Brand Founder</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.7 1.6 6.8L12 17l-6.2 3.5 1.6-6.8L2.2 9l6.9-.7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.7 1.6 6.8L12 17l-6.2 3.5 1.6-6.8L2.2 9l6.9-.7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.7 1.6 6.8L12 17l-6.2 3.5 1.6-6.8L2.2 9l6.9-.7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.7 1.6 6.8L12 17l-6.2 3.5 1.6-6.8L2.2 9l6.9-.7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.7 1.6 6.8L12 17l-6.2 3.5 1.6-6.8L2.2 9l6.9-.7z"/></svg>
+        </div>
+        <blockquote>"Our restaurant has a queue every weekend now. Their local Google Ads strategy and creative posters changed everything for us."</blockquote>
+        <div class="testimonial-person">
+          <div class="avatar" aria-hidden="true"></div>
+          <div>
+            <div class="name">Sanjay Gupta</div>
+            <div class="role">Restaurant Chain Owner</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section" style="background:#fff;" aria-labelledby="faq-heading">
+  <div class="faq-inner">
+    <div class="section-head">
+      <h2 id="faq-heading" class="eyebrow" style="color:var(--color-navy);">Frequently Asked Questions</h2>
+      <p>Everything you need to know about working with Stratos.</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>How soon can we see results?
+          <svg width="12" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer">Most clients start seeing measurable engagement within the first 2–3 weeks of campaigns going live, with stronger lead flow typically building over the first 60–90 days as we optimize targeting and creative.</div>
+      </details>
+      <details class="faq-item">
+        <summary>What is the minimum budget required?
+          <svg width="12" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer">We work with monthly ad budgets starting from ₹10,000, though we typically recommend ₹20,000–₹50,000 for local businesses to see meaningful, consistent results.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Do you handle the creative design too?
+          <svg width="12" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer">Yes — poster design, social media graphics, and ad creatives are all included as part of our end-to-end management, so you never need a separate designer.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Which platform is better: Meta or Google?
+          <svg width="12" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer">It depends on your business. Meta works great for visual, impulse-driven categories, while Google Ads captures high-intent local searches. We'll recommend the right mix during your free audit.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Is there a long-term contract?
+          <svg width="12" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-answer">No long-term lock-in. We work month-to-month because we'd rather earn your business with results than hold you to a contract.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<div class="final-cta-wrap">
+  <div class="final-cta">
+    <h2>Your Competition Isn't Waiting.</h2>
+    <p>Every day you wait is a day your competitors are capturing your market share. Take the first step toward predictable growth today.</p>
+    <div class="final-cta-ctas">
+      <a href="#lead-form" class="btn btn-primary btn-lg btn-block">Start Now</a>
+      <a href="#" class="btn btn-outline-light btn-lg btn-block">View Our Work</a>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <p>&copy; <span id="year"></span> Stratos. All rights reserved.</p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  (function () {
+    var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwE-UjayjMd75h97myDhPVoVdnGup6p8eIPLXMGZKmsUgIVDb5UU74NPwvMSaunzB4/exec";
+
+    var form = document.getElementById('leadForm');
+    var submitBtn = document.getElementById('submitBtn');
+    var statusEl = document.getElementById('formStatus');
+
+    function showStatus(type, message) {
+      statusEl.textContent = message;
+      statusEl.className = 'form-status show ' + type;
+    }
+
+    function showSuccessMessage() {
+      showStatus('success', "Thanks! We've received your details and will reach out shortly.");
+    }
+
+    function showErrorMessage() {
+      showStatus('error', "Something went wrong sending your details. Please try again or call us directly.");
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var name = document.getElementById('fullName').value.trim();
+      var phone = document.getElementById('phone').value.trim();
+      var location = document.getElementById('location').value.trim();
+      var service = document.getElementById('service').value;
+      var message = document.getElementById('message').value.trim();
+
+      if (!name || !phone || !location || !service) {
+        showStatus('error', 'Please fill in Full Name, Phone Number, Location, and Service Needed.');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      statusEl.className = 'form-status';
+
+      var params = new URLSearchParams({
+        name: name,
+        phone: phone,
+        location: location,
+        service: service,
+        message: message
+      });
+
+      var url = SCRIPT_URL + "?" + params.toString();
+
+      fetch(url, {
+        method: "GET",
+        mode: "no-cors"
+      })
+        .then(function () {
+          showSuccessMessage();
+          form.reset();
+        })
+        .catch(function () {
+          showErrorMessage();
+        })
+        .finally(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Book My Free Strategy Call';
+        });
+    });
+  })();
+</script>
+
+</body>
+</html>
